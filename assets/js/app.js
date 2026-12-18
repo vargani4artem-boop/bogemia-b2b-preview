@@ -1,24 +1,24 @@
 /**
- * Bogemia B2B Partners Landing — Interactive UI, Role Tabs, Swipe Gallery,
- * 5-Step B2B Partner Quiz, Callback Modal & Verified Lead Delivery
+ * Bogemia B2B (bogemia.in.ua) — Interactive UI, 7 B2B Role Tabs,
+ * Dynamic European Factories Carousel, Swipe Gallery, 5-Step Quiz & Verified Lead Delivery
  */
 (function () {
   'use strict';
 
   var GATEWAY_URL = './send-lead.php';
-  // Вставити окремий Make.com webhook для B2B-лендінгу Bogemia -> Bitrix24 (джерело: «B2B Лендінг Партнери»)
+  // Вставити окремий Make.com webhook для bogemia.in.ua -> Bitrix24 (джерело: «B2B Лендінг bogemia.in.ua»)
   var MAKE_WEBHOOK_URL = '';
-  var SITE_KEY = 'bogemia_b2b_partners';
+  var SITE_KEY = 'bogemia_in_ua_b2b';
 
-  /* 0. Ad Attribution (UTM / ttclid / fbclid / gclid) & Phone Click Analytics */
+  /* 0. Ad Attribution (UTM / fbclid / ttclid / gclid) & Phone Click Analytics */
   var TRACKED_PARAMS = [
     'utm_source',
     'utm_medium',
     'utm_campaign',
     'utm_content',
     'utm_term',
-    'ttclid',
     'fbclid',
+    'ttclid',
     'gclid'
   ];
 
@@ -88,7 +88,7 @@
     });
   }
 
-  /* 2. Interactive Object Gallery + Touch Swipe + Lightbox */
+  /* 2. Interactive Hero Partnership & Object Gallery + Touch Swipe + Lightbox */
   var mainImgWrap = document.querySelector('.product-main-image');
   var mainImg = document.querySelector('.product-main-image img');
   var mainLink = document.querySelector('.product-main-image a.lightbox');
@@ -181,19 +181,77 @@
     });
   }
 
-  /* 3. Partner Role Tabs & Lead Attribution Sync */
-  var ROLE_LABELS = {
-    installers: 'Фахівці з монтажу та інсталяції',
-    project: 'Проєктанти і проєктно-монтажні компанії',
-    dealers: 'Дилери та оптові партнери',
-    dropshipping: 'Інтернет-магазини (Дропшипінг)'
-  };
+  /* 2b. Dynamic European Factories Carousel (Dražice, Ferroli, Atmos, Attack) */
+  var factoryShell = document.getElementById('factoryCarousel');
+  if (factoryShell) {
+    var factoryTabs = Array.prototype.slice.call(factoryShell.querySelectorAll('.factory-tab-btn'));
+    var factorySlides = Array.prototype.slice.call(factoryShell.querySelectorAll('.factory-slide'));
+    var prevFactoryBtn = factoryShell.querySelector('[data-factory-prev]');
+    var nextFactoryBtn = factoryShell.querySelector('[data-factory-next]');
+    var factoryIdx = 0;
+    var factoryTimer = null;
 
-  var QUIZ_ROLE_MAP = {
-    installers: 'Фахівець із монтажу та інсталяції',
-    project: 'Проєктант або проєктно-монтажна компанія',
-    dealers: 'Дилер або оптовий партнер',
-    dropshipping: 'Інтернет-магазин (дропшипінг)'
+    function setFactorySlide(idx) {
+      if (!factorySlides.length) return;
+      factoryIdx = (idx + factorySlides.length) % factorySlides.length;
+      factoryTabs.forEach(function (tab, i) {
+        var active = i === factoryIdx;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      factorySlides.forEach(function (slide, i) {
+        slide.classList.toggle('active', i === factoryIdx);
+      });
+    }
+
+    function startFactoryAuto() {
+      stopFactoryAuto();
+      factoryTimer = setInterval(function () {
+        setFactorySlide(factoryIdx + 1);
+      }, 7500);
+    }
+
+    function stopFactoryAuto() {
+      if (factoryTimer) {
+        clearInterval(factoryTimer);
+        factoryTimer = null;
+      }
+    }
+
+    factoryTabs.forEach(function (tab, idx) {
+      tab.addEventListener('click', function () {
+        setFactorySlide(idx);
+        stopFactoryAuto();
+      });
+    });
+
+    if (prevFactoryBtn) {
+      prevFactoryBtn.addEventListener('click', function () {
+        setFactorySlide(factoryIdx - 1);
+        stopFactoryAuto();
+      });
+    }
+    if (nextFactoryBtn) {
+      nextFactoryBtn.addEventListener('click', function () {
+        setFactorySlide(factoryIdx + 1);
+        stopFactoryAuto();
+      });
+    }
+
+    factoryShell.addEventListener('mouseenter', stopFactoryAuto);
+    factoryShell.addEventListener('mouseleave', startFactoryAuto);
+    startFactoryAuto();
+  }
+
+  /* 3. Partner Role Tabs — All 6 (+1) / 7 B2B Segments & Lead Attribution Sync */
+  var ROLE_LABELS = {
+    installers: 'Спеціалісти з монтажу та інсталяції (інсталятори)',
+    retail: 'Торгові точки (регіональні магазини)',
+    wholesale: 'Оптові клієнти (оптові бази)',
+    dealers: 'Дилери (ТОВ із бригадами) та дропшипери',
+    project: 'Проєктно-монтажні організації',
+    ecommerce: 'Інтернет-магазини',
+    service: 'Сервісні організації'
   };
 
   var roleTabBtns = Array.prototype.slice.call(document.querySelectorAll('.role-tab-btn'));
@@ -213,14 +271,13 @@
     });
 
     var modalRoleSelect = document.getElementById('modalPartnerRole');
-    if (modalRoleSelect && QUIZ_ROLE_MAP[roleKey]) {
-      modalRoleSelect.value = QUIZ_ROLE_MAP[roleKey];
+    if (modalRoleSelect) {
+      modalRoleSelect.value = roleLabel;
     }
 
-    if ((forceQuizSync || !userManuallySelectedQuizRole) && QUIZ_ROLE_MAP[roleKey]) {
-      var targetVal = QUIZ_ROLE_MAP[roleKey];
+    if (forceQuizSync || !userManuallySelectedQuizRole) {
       document.querySelectorAll('input[name="q_role"]').forEach(function (radio) {
-        if (radio.value === targetVal) {
+        if (radio.value === roleLabel) {
           radio.checked = true;
         }
       });
@@ -278,16 +335,28 @@
         activateRoleTab(roleParam, true);
         return;
       }
-      if (utmContent.indexOf('project') !== -1 || utmContent.indexOf('designer') !== -1 || utmContent.indexOf('angle_g') !== -1) {
-        activateRoleTab('project', true);
+      if (utmContent.indexOf('retail') !== -1 || utmContent.indexOf('shop') !== -1) {
+        activateRoleTab('retail', true);
         return;
       }
-      if (utmContent.indexOf('dealer') !== -1) {
+      if (utmContent.indexOf('wholesale') !== -1 || utmContent.indexOf('opt') !== -1) {
+        activateRoleTab('wholesale', true);
+        return;
+      }
+      if (utmContent.indexOf('dealer') !== -1 || utmContent.indexOf('drop') !== -1) {
         activateRoleTab('dealers', true);
         return;
       }
-      if (utmContent.indexOf('drop') !== -1) {
-        activateRoleTab('dropshipping', true);
+      if (utmContent.indexOf('project') !== -1 || utmContent.indexOf('designer') !== -1 || utmContent.indexOf('angle_d') !== -1) {
+        activateRoleTab('project', true);
+        return;
+      }
+      if (utmContent.indexOf('ecom') !== -1 || utmContent.indexOf('im_') !== -1) {
+        activateRoleTab('ecommerce', true);
+        return;
+      }
+      if (utmContent.indexOf('service') !== -1) {
+        activateRoleTab('service', true);
         return;
       }
     } catch (_) {}
@@ -329,15 +398,15 @@
 
   function openCallbackModal(customTitle, customNote, customRoleKey) {
     if (!universalModal) return;
-    var roleText = customRoleKey && QUIZ_ROLE_MAP[customRoleKey]
-      ? QUIZ_ROLE_MAP[customRoleKey]
-      : (QUIZ_ROLE_MAP[selectedRoleKey] || 'Фахівець із монтажу та інсталяції');
+    var roleText = customRoleKey && ROLE_LABELS[customRoleKey]
+      ? ROLE_LABELS[customRoleKey]
+      : (ROLE_LABELS[selectedRoleKey] || ROLE_LABELS.installers);
 
     if (modalTitle) {
       modalTitle.textContent = customTitle || 'Сконтактувати з B2B-відділом Bogemia';
     }
     if (modalHiddenSubject) {
-      modalHiddenSubject.value = customTitle || 'Запит на партнерство з кнопки «Сконтактувати з нами»';
+      modalHiddenSubject.value = customTitle || 'Запит на партнерство з кнопки «Сконтактувати з нами» (bogemia.in.ua)';
     }
     if (modalHiddenDetails) {
       modalHiddenDetails.value = customNote || '';
@@ -402,10 +471,10 @@
     var volInput = document.querySelector('input[name="q_volume"]:checked');
     var regionInput = document.getElementById('quizRegionInput');
 
-    var role = roleInput ? roleInput.value : 'Фахівець із монтажу та інсталяції';
-    var equipment = equipInput ? equipInput.value : 'Увесь спектр систем ГВП та опалення';
-    var argument = argInput ? argInput.value : 'Партнерський прайс і захист заробітку';
-    var volume = volInput ? volInput.value : '1–3 об\'єкти на місяць';
+    var role = roleInput ? roleInput.value : ROLE_LABELS.installers;
+    var equipment = equipInput ? equipInput.value : 'Увесь спектр ГВП, опалення, комплектуючі та ТОП-запчастини';
+    var argument = argInput ? argInput.value : 'Прозорі партнерські умови, єдина РРЦ та захист заробітку';
+    var volume = volInput ? volInput.value : '1–3 об\'єкти / закупівлі на місяць';
     var region = regionInput ? regionInput.value.trim() : '';
 
     return {
@@ -413,7 +482,7 @@
       equipment: equipment,
       argument: argument,
       volume: volume,
-      region: region || 'Не вказано (уточнити телефоном)'
+      region: region || 'Не вказано (уточнити при розмові)'
     };
   }
 
@@ -422,8 +491,8 @@
     if (quizSummaryList) {
       quizSummaryList.innerHTML = '';
       var rows = [
-        { k: 'Роль партнера', v: d.role },
-        { k: 'Обладнання', v: d.equipment },
+        { k: 'Тип B2B-партнера', v: d.role },
+        { k: 'Товарні групи', v: d.equipment },
         { k: 'Головний пріоритет', v: d.argument },
         { k: 'Регіон / обсяг', v: d.region + ' · ' + d.volume }
       ];
@@ -438,8 +507,8 @@
     }
     if (quizHiddenSummary) {
       quizHiddenSummary.value = [
-        '1. Роль партнера: ' + d.role,
-        '2. Основне обладнання: ' + d.equipment,
+        '1. Тип B2B-партнера: ' + d.role,
+        '2. Основні товарні групи: ' + d.equipment,
         '3. Ключовий аргумент: ' + d.argument,
         '4. Регіон: ' + d.region,
         '5. Орієнтовний обсяг: ' + d.volume
@@ -540,7 +609,7 @@
       var channelField = form.querySelector('input[name="contact_channel"]:checked');
       var submitBtn = form.querySelector('button[type="submit"]');
 
-      var subject = subjectField ? subjectField.value : 'B2B-заявка партнера Bogemia';
+      var subject = subjectField ? subjectField.value : 'B2B-заявка партнера bogemia.in.ua';
       var channel = channelField ? channelField.value : 'Телефонний дзвінок';
       var selectedTabRole = tabRoleField && tabRoleField.value ? tabRoleField.value : (ROLE_LABELS[selectedRoleKey] || '');
       var utmData = getStoredUtm();
@@ -577,22 +646,23 @@
         .map(function (k) { return k + '=' + utmData[k]; });
 
       var messageBlocks = [
-        'Джерело CRM: B2B Лендінг Партнери',
-        "Зручний спосіб зв'язку: " + channel,
-        'Роль партнера: ' + (partnerRole || '-'),
+        'Джерело CRM: B2B Лендінг bogemia.in.ua',
+        "Зручний канал відповіді: " + channel,
+        'Тип B2B-партнера: ' + (partnerRole || '-'),
         'Обрана вкладка ролі: ' + (selectedTabRole || '-')
       ];
-      if (equipmentFocus) messageBlocks.push('Обладнання: ' + equipmentFocus);
+      if (equipmentFocus) messageBlocks.push('Товарні групи: ' + equipmentFocus);
       if (keyArgument) messageBlocks.push('Ключовий аргумент: ' + keyArgument);
       if (region) messageBlocks.push('Регіон: ' + region);
       if (monthlyVolume) messageBlocks.push('Обсяг об\'єктів: ' + monthlyVolume);
-      if (companyTg) messageBlocks.push('Компанія / коментар: ' + companyTg);
+      if (companyTg) messageBlocks.push('Компанія / Telegram: ' + companyTg);
       if (rawDetails && !isQuizForm) messageBlocks.push(rawDetails);
       if (utmParts.length) messageBlocks.push('Мітки реклами: ' + utmParts.join(' | '));
 
       var payload = {
         site_id: SITE_KEY,
-        source_label: 'B2B Лендінг Партнери',
+        target_domain: 'bogemia.in.ua',
+        source_label: 'B2B Лендінг bogemia.in.ua',
         subject: subject,
         name: nameVal,
         phone: phoneVal,
@@ -690,7 +760,7 @@
             submitBtn.textContent = origBtnText;
           }
           if (errEl) {
-            errEl.innerHTML = 'Тимчасовий збій з\'єднання — заявку ще не надіслано. Натисніть кнопку повторно або зателефонуйте нам: <a href="tel:+380676525300"><strong>+38 (067) 652-53-00</strong></a>.';
+            errEl.innerHTML = 'Тимчасовий збій з\'єднання — заявку ще не надіслано. Натисніть кнопку повторно або зателефонуйте у B2B-відділ: <a href="tel:+380673702272"><strong>+38 (067) 370-22-72</strong></a>.';
             errEl.classList.add('visible');
           }
         });

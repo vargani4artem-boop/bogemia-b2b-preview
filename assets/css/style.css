@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Bogemia B2B — Partners Landing (Official Importer Since 1998)
-   Design System: PP Neue Montreal (.woff) | #191D1A, #FBF668, #E9EDE4, #606060
-   Strict 40px Button Standard | Zero Red/Orange | Green Only for Stock/Status Pill
+   Bogemia B2B (bogemia.in.ua) — Official Supplier Partnership Landing
+   Design Bridge: bogemia.ua light system (#E9EDE4, #FBF668, PP Neue Montreal)
+   + bogemia.com & *.in.ua noble dark navy (#1F2732, #273241)
+   Strict 40px Button Standard | Zero Red/Orange | White-Label
    ========================================================================== */
 
 @font-face {
@@ -29,16 +30,23 @@
 }
 
 :root {
+  /* Core Bogemia ink & bogemia.com / *.in.ua noble B2B dark navy */
   --ink-950: #191d1a;
-  --dark-blue: #191d1a;
-  --dark-blue-soft: #272d28;
+  --b2b-navy: #1f2732;
+  --b2b-navy-soft: #273241;
+  --b2b-navy-deep: #161d26;
+  --b2b-navy-border: #334154;
+  --b2b-navy-tint: #edf1f6;
+
+  --dark-blue: #1f2732;
+  --dark-blue-soft: #273241;
   --bogemia-yellow: #fbf668;
   --bogemia-yellow-hover: #f2ec4b;
   --bogemia-bg: #e9ede4;
   --bogemia-surface: #f6f8f4;
-  --bogemia-gray: #606060;
-  --border-light: #d7ddd2;
-  --border-mid: #bfc7b8;
+  --bogemia-gray: #5a626b;
+  --border-light: #d5dce3;
+  --border-mid: #b7c2ce;
   --white: #ffffff;
 
   /* Green strictly reserved ONLY for stock / availability status pill */
@@ -50,9 +58,9 @@
   --radius-lg: 24px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 2px 10px rgba(25, 29, 26, 0.05);
-  --shadow-md: 0 12px 32px rgba(25, 29, 26, 0.08);
-  --shadow-lg: 0 22px 48px rgba(25, 29, 26, 0.14);
+  --shadow-sm: 0 2px 10px rgba(31, 39, 50, 0.06);
+  --shadow-md: 0 12px 32px rgba(31, 39, 50, 0.1);
+  --shadow-lg: 0 22px 48px rgba(31, 39, 50, 0.16);
 }
 
 *, *::before, *::after {
@@ -83,21 +91,21 @@ img, svg {
 }
 
 a {
-  color: var(--ink-950);
+  color: var(--b2b-navy);
   text-decoration: underline;
-  text-decoration-color: rgba(25, 29, 26, 0.35);
+  text-decoration-color: rgba(31, 39, 50, 0.35);
   text-underline-offset: 3px;
   transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 
 a:hover {
-  color: var(--dark-blue);
-  text-decoration-color: var(--ink-950);
+  color: var(--b2b-navy-deep);
+  text-decoration-color: var(--b2b-navy);
 }
 
 h1, h2, h3, h4 {
   font-family: 'Montreal', -apple-system, BlinkMacSystemFont, sans-serif;
-  color: var(--ink-950);
+  color: var(--b2b-navy);
   font-weight: 500;
   margin: 0 0 12px 0;
   line-height: 1.16;
@@ -118,7 +126,8 @@ p {
 .hero-grid > *,
 .role-benefits-grid > *,
 .problems-grid > *,
-.brands-grid > *,
+.categories-grid > *,
+.factory-slide-grid > *,
 .b2b-steps-grid > *,
 .warranty-steps > *,
 .footer-grid > *,
@@ -128,20 +137,21 @@ p {
 }
 
 /* ==========================================================================
-   HEADER (Single-Row >= 992px)
+   HEADER (Single-Row >= 992px, subtle navy accent border)
    ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 900;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-light);
-  height: 76px;
+  border-top: 3px solid var(--b2b-navy);
+  height: 78px;
 }
 
 .header-inner {
-  height: 76px;
+  height: 75px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -154,7 +164,7 @@ p {
   align-items: flex-start;
   justify-content: center;
   gap: 3px;
-  color: var(--ink-950);
+  color: var(--b2b-navy);
   text-decoration: none;
   flex-shrink: 0;
 }
@@ -167,7 +177,7 @@ p {
 
 .brand-sub {
   font-size: 11px;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--bogemia-gray);
   letter-spacing: -0.01em;
 }
@@ -181,7 +191,7 @@ p {
 .main-nav a.nav-link {
   font-size: 14px;
   font-weight: 500;
-  color: var(--ink-950);
+  color: var(--b2b-navy);
   text-decoration: none;
   white-space: nowrap;
   padding: 6px 2px;
@@ -201,13 +211,13 @@ p {
 .header-phone {
   font-size: 14.5px;
   font-weight: 500;
-  color: var(--ink-950);
+  color: var(--b2b-navy);
   text-decoration: none;
   white-space: nowrap;
 }
 
 /* ==========================================================================
-   BUTTONS (Strict 40px Height Standard, Single Yellow Primary CTA)
+   BUTTONS (Strict 40px Height Standard, Yellow Primary & Noble Navy Secondary)
    ========================================================================== */
 .btn {
   font-family: 'Montreal', sans-serif;
@@ -226,51 +236,53 @@ p {
   border: none;
   white-space: nowrap;
   text-decoration: none;
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
 }
 
 .btn-primary {
   background-color: var(--bogemia-yellow);
-  color: var(--ink-950);
+  color: var(--b2b-navy);
   font-weight: 500;
-  border: 1px solid #ece64c;
+  border: 1px solid #e6df42;
 }
 
 .btn-primary:hover {
   background-color: var(--bogemia-yellow-hover);
-  color: var(--ink-950);
+  color: var(--b2b-navy-deep);
   transform: translateY(-1px);
 }
 
 .btn-outline {
   background-color: transparent;
-  color: var(--ink-950);
-  border: 1.5px solid var(--dark-blue);
+  color: var(--b2b-navy);
+  border: 1.5px solid var(--b2b-navy);
 }
 
 .btn-outline:hover {
-  background-color: var(--bogemia-surface);
-  color: var(--ink-950);
+  background-color: var(--b2b-navy-tint);
+  color: var(--b2b-navy-deep);
 }
 
-.btn-dark {
-  background-color: var(--dark-blue);
+.btn-navy {
+  background-color: var(--b2b-navy);
   color: var(--white);
+  border: 1px solid var(--b2b-navy);
 }
 
-.btn-dark:hover {
-  background-color: var(--dark-blue-soft);
+.btn-navy:hover {
+  background-color: var(--b2b-navy-soft);
   color: var(--white);
+  transform: translateY(-1px);
 }
 
 .btn-light-outline {
   background-color: transparent;
   color: var(--white);
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
 }
 
 .btn-light-outline:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.12);
   color: var(--white);
   border-color: var(--white);
 }
@@ -282,8 +294,8 @@ p {
   height: 40px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-mid);
-  background: var(--bogemia-surface);
-  color: var(--ink-950);
+  background: var(--b2b-navy-tint);
+  color: var(--b2b-navy);
   align-items: center;
   justify-content: center;
   cursor: pointer;
@@ -318,23 +330,23 @@ p {
 .mobile-nav-list a {
   font-size: 16px;
   font-weight: 500;
-  color: var(--ink-950);
+  color: var(--b2b-navy);
   text-decoration: none;
   padding: 8px 0;
   border-bottom: 1px solid var(--bogemia-bg);
 }
 
 /* ==========================================================================
-   HERO SECTION & SWIPEABLE OBJECT GALLERY
+   HERO SECTION & SWIPEABLE PARTNERSHIP GALLERY
    ========================================================================== */
 .hero-section {
   padding: 34px 0 48px;
-  background-color: var(--bogemia-bg);
+  background: linear-gradient(180deg, var(--bogemia-bg) 0%, #eff2eb 100%);
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1.12fr 0.88fr;
   grid-template-areas:
     "intro gallery"
     "details gallery";
@@ -354,12 +366,12 @@ p {
 .gallery-card {
   grid-area: gallery;
   position: sticky;
-  top: 92px;
+  top: 94px;
   background: var(--white);
-  border: 1px solid var(--border-light);
+  border: 1.5px solid rgba(31, 39, 50, 0.16);
   border-radius: var(--radius-lg);
   padding: 14px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
 }
 
 .hero-badges {
@@ -378,38 +390,46 @@ p {
   font-size: 12.5px;
   font-weight: 500;
   background: var(--white);
-  color: var(--ink-950);
-  border: 1px solid var(--border-light);
+  color: var(--b2b-navy);
+  border: 1px solid rgba(31, 39, 50, 0.2);
   text-decoration: none;
 }
 
+.chip-navy {
+  background: var(--b2b-navy);
+  color: var(--white);
+  border-color: var(--b2b-navy);
+}
+
 a.chip:hover {
-  border-color: var(--dark-blue);
+  border-color: var(--b2b-navy);
 }
 
 .hero-title {
-  font-size: clamp(26px, 2.7vw, 37px);
+  font-size: clamp(25px, 2.65vw, 36px);
   font-weight: 400;
-  line-height: 1.13;
+  line-height: 1.14;
   letter-spacing: -0.028em;
-  color: var(--ink-950);
+  color: var(--b2b-navy);
   margin-bottom: 10px;
 }
 
 .hero-product-sub {
-  font-size: clamp(15.5px, 1.3vw, 17.5px);
+  font-size: clamp(15.5px, 1.25vw, 17px);
   font-weight: 400;
   color: var(--bogemia-gray);
   margin-bottom: 16px;
-  line-height: 1.44;
+  line-height: 1.46;
 }
 
 .hero-offer-card {
   background: var(--white);
-  border: 1px solid var(--border-light);
+  border: 1.5px solid rgba(31, 39, 50, 0.16);
+  border-left: 4px solid var(--b2b-navy);
   border-radius: var(--radius-md);
   padding: 16px 18px;
   margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
 }
 
 .hero-offer-line {
@@ -422,10 +442,10 @@ a.chip:hover {
 }
 
 .hero-offer-price {
-  font-size: clamp(18px, 1.7vw, 22px);
+  font-size: clamp(17.5px, 1.65vw, 21px);
   font-weight: 500;
   letter-spacing: -0.02em;
-  color: var(--ink-950);
+  color: var(--b2b-navy);
 }
 
 .hero-offer-tag {
@@ -444,7 +464,7 @@ a.chip:hover {
 }
 
 .hero-delivery-mini strong {
-  color: var(--ink-950);
+  color: var(--b2b-navy);
   font-weight: 500;
 }
 
@@ -495,15 +515,15 @@ a.chip:hover {
   font-size: 14.5px;
   font-weight: 500;
   line-height: 1.35;
-  color: var(--ink-950);
+  color: var(--b2b-navy);
 }
 
 .hero-point-icon {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: var(--bogemia-bg);
-  color: var(--ink-950);
+  background: var(--b2b-navy-tint);
+  color: var(--b2b-navy);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -515,7 +535,7 @@ a.chip:hover {
   position: relative;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: var(--bogemia-bg);
+  background: var(--b2b-navy-tint);
   touch-action: pan-y;
 }
 
@@ -535,11 +555,11 @@ a.chip:hover {
 .gallery-caption-bar {
   margin-top: 8px;
   padding: 8px 12px;
-  background: var(--bogemia-surface);
+  background: var(--b2b-navy-tint);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-sm);
   font-size: 13px;
-  color: var(--ink-950);
+  color: var(--b2b-navy);
   line-height: 1.38;
 }
 
@@ -547,7 +567,7 @@ a.chip:hover {
   position: absolute;
   right: 12px;
   bottom: 12px;
-  background: rgba(25, 29, 26, 0.78);
+  background: rgba(31, 39, 50, 0.82);
   color: var(--white);
   font-size: 12px;
   font-weight: 400;
@@ -578,7 +598,7 @@ a.chip:hover {
 
 .gallery-thumb.active,
 .gallery-thumb:hover {
-  border-color: var(--ink-950);
+  border-color: var(--b2b-navy);
 }
 
 .gallery-thumb img {
@@ -593,16 +613,17 @@ a.chip:hover {
   display: block;
   font-size: 11px;
   font-weight: 500;
-  color: var(--ink-950);
+  color: var(--b2b-navy);
   margin-top: 4px;
   line-height: 1.25;
 }
 
 /* ==========================================================================
-   TRUST STRIP
+   TRUST STRIP (Noble Dark Navy from bogemia.com + Yellow Signature Top Rule)
    ========================================================================== */
 .trust-strip {
-  background: var(--dark-blue);
+  background: var(--b2b-navy);
+  border-top: 3px solid var(--bogemia-yellow);
   color: var(--white);
   padding: 18px 0;
 }
@@ -619,7 +640,7 @@ a.chip:hover {
   align-items: center;
   gap: 12px;
   font-size: 14.5px;
-  line-height: 1.35;
+  line-height: 1.38;
 }
 
 .trust-dot {
@@ -656,8 +677,27 @@ section[id],
   border-bottom: 1px solid var(--border-light);
 }
 
+.section-navy {
+  background: var(--b2b-navy);
+  color: var(--white);
+}
+
+.section-navy h2,
+.section-navy h3,
+.section-navy h4 {
+  color: var(--white);
+}
+
+.section-navy .section-tag {
+  color: var(--bogemia-yellow);
+}
+
+.section-navy .section-head p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
 .section-head {
-  max-width: 820px;
+  max-width: 840px;
   margin-bottom: 30px;
 }
 
@@ -673,7 +713,8 @@ section[id],
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--bogemia-gray);
+  color: var(--b2b-navy);
+  opacity: 0.75;
   margin-bottom: 8px;
 }
 
@@ -690,51 +731,347 @@ section[id],
 }
 
 /* ==========================================================================
-   PARTNER ROLES INTERACTIVE TABS (#roles)
+   PRODUCT GROUPS BREADTH (#catalog)
    ========================================================================== */
-.role-tabs-bar {
+.categories-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.category-card {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--b2b-navy);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.category-card:hover {
+  border-color: var(--b2b-navy);
+  box-shadow: var(--shadow-sm);
+}
+
+.category-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.category-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--b2b-navy-tint);
+  color: var(--b2b-navy);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.category-card h3 {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.category-card p {
+  font-size: 14.5px;
+  color: var(--bogemia-gray);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.category-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.brand-tag {
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
   background: var(--bogemia-surface);
   border: 1px solid var(--border-light);
+  color: var(--b2b-navy);
+}
+
+.stock-pill {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--stock-bg);
+  color: var(--stock-text);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   DYNAMIC EUROPEAN FACTORIES CAROUSEL (#factories — Noble Navy Showcase)
+   ========================================================================== */
+.factory-carousel-shell {
+  background: var(--b2b-navy-soft);
+  border: 1px solid var(--b2b-navy-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.factory-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--b2b-navy-border);
+}
+
+.factory-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.factory-tab-btn {
+  font-family: 'Montreal', sans-serif;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--b2b-navy-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.factory-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+}
+
+.factory-tab-btn.active {
+  background: var(--bogemia-yellow);
+  color: var(--b2b-navy);
+  border-color: var(--bogemia-yellow);
+}
+
+.factory-arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.factory-arrow-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--b2b-navy-border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.factory-arrow-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--bogemia-yellow);
+}
+
+.factory-slide {
+  display: none;
+}
+
+.factory-slide.active {
+  display: block;
+}
+
+.factory-slide-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.factory-slide-media {
+  background: var(--white);
   border-radius: var(--radius-md);
-  padding: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.factory-slide-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.factory-slide-media--contain {
+  padding: 14px;
+}
+
+.factory-slide-media--contain img {
+  object-fit: contain;
+}
+
+.factory-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.factory-origin-pill {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(251, 246, 104, 0.16);
+  border: 1px solid rgba(251, 246, 104, 0.45);
+  color: var(--bogemia-yellow);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.factory-slide-body h3 {
+  font-size: clamp(22px, 2.2vw, 30px);
+  margin-bottom: 10px;
+  color: var(--white);
+}
+
+.factory-slide-body p {
+  font-size: 15.5px;
+  color: rgba(255, 255, 255, 0.84);
+  line-height: 1.56;
+  margin-bottom: 14px;
+}
+
+.factory-bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 14px;
+}
+
+.factory-bullet-list li {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.42;
+}
+
+.factory-bullet-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bogemia-yellow);
+}
+
+.factory-slide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.showroom-strip {
+  margin-top: 22px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--b2b-navy-border);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.showroom-strip p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--white);
+  max-width: 780px;
+}
+
+.showroom-strip span {
+  display: block;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 3px;
+}
+
+/* ==========================================================================
+   PARTNER ROLES INTERACTIVE TABS — ALL 6 (+1) / 7 SEGMENTS (#roles)
+   ========================================================================== */
+.role-tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  background: var(--b2b-navy-tint);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 10px;
   margin-bottom: 20px;
 }
 
 .role-tab-btn {
   font-family: 'Montreal', sans-serif;
-  min-height: 46px;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--bogemia-gray);
+  flex: 0 1 auto;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(31, 39, 50, 0.12);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--b2b-navy);
   font-size: 14px;
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.24;
   text-align: center;
   cursor: pointer;
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .role-tab-btn:hover {
-  color: var(--ink-950);
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--white);
+  border-color: var(--b2b-navy);
 }
 
 .role-tab-btn.active {
-  background: var(--bogemia-yellow);
-  color: var(--ink-950);
-  border-color: #e6df42;
+  background: var(--b2b-navy);
+  color: var(--white);
+  border-color: var(--b2b-navy);
   box-shadow: var(--shadow-sm);
 }
 
 .role-panel {
   display: none;
   background: var(--bogemia-surface);
-  border: 1px solid var(--border-light);
+  border: 1.5px solid rgba(31, 39, 50, 0.16);
   border-radius: var(--radius-lg);
   padding: 26px;
 }
@@ -769,8 +1106,8 @@ section[id],
 
 .role-badge {
   display: inline-block;
-  background: var(--dark-blue);
-  color: var(--white);
+  background: var(--b2b-navy);
+  color: var(--bogemia-yellow);
   font-size: 12px;
   font-weight: 500;
   padding: 4px 12px;
@@ -854,7 +1191,8 @@ section[id],
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--bogemia-gray);
+  color: var(--b2b-navy);
+  opacity: 0.72;
   margin-bottom: 6px;
 }
 
@@ -872,8 +1210,8 @@ section[id],
 }
 
 .pain-solution {
-  background: var(--bogemia-surface);
-  border-left: 3px solid var(--dark-blue);
+  background: var(--b2b-navy-tint);
+  border-left: 3px solid var(--b2b-navy);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   padding: 11px 13px;
   font-size: 14px;
@@ -886,12 +1224,12 @@ section[id],
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--ink-950);
+  color: var(--b2b-navy);
   margin-bottom: 3px;
 }
 
 .blackout-card {
-  background: var(--dark-blue);
+  background: var(--b2b-navy);
   color: var(--white);
   border-radius: var(--radius-md);
   padding: 22px;
@@ -905,7 +1243,7 @@ section[id],
   display: inline-block;
   align-self: flex-start;
   background: var(--bogemia-yellow);
-  color: var(--ink-950);
+  color: var(--b2b-navy);
   font-size: 11.5px;
   font-weight: 500;
   padding: 3px 10px;
@@ -921,7 +1259,7 @@ section[id],
 }
 
 .blackout-card .pain-situation {
-  color: rgba(255, 255, 255, 0.74);
+  color: rgba(255, 255, 255, 0.76);
 }
 
 .blackout-solution {
@@ -944,144 +1282,21 @@ section[id],
 }
 
 /* ==========================================================================
-   EUROPEAN BRANDS PORTFOLIO (#brands)
-   ========================================================================== */
-.brands-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  align-items: stretch;
-}
-
-.brand-card {
-  background: var(--white);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.brand-card:hover {
-  border-color: var(--ink-950);
-  box-shadow: var(--shadow-sm);
-}
-
-.brand-card-img {
-  background: var(--bogemia-surface);
-  border-bottom: 1px solid var(--border-light);
-  overflow: hidden;
-}
-
-.brand-card-img img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.brand-card-img--contain {
-  background: var(--white);
-  padding: 10px;
-}
-
-.brand-card-img--contain img {
-  object-fit: contain;
-}
-
-.brand-card-body {
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.stock-pill {
-  display: inline-block;
-  align-self: flex-start;
-  background: var(--stock-bg);
-  color: var(--stock-text);
-  font-size: 12px;
-  font-weight: 500;
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  margin-bottom: 8px;
-}
-
-.brand-card-body h3 {
-  font-size: 18px;
-  font-weight: 500;
-  margin-bottom: 6px;
-}
-
-.brand-card-body p {
-  font-size: 14px;
-  color: var(--bogemia-gray);
-  line-height: 1.5;
-  margin-bottom: 14px;
-}
-
-.brand-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: auto;
-  margin-bottom: 14px;
-}
-
-.brand-tag {
-  font-size: 12px;
-  padding: 3px 9px;
-  border-radius: var(--radius-pill);
-  background: var(--bogemia-surface);
-  border: 1px solid var(--border-light);
-  color: var(--ink-950);
-}
-
-.showroom-strip {
-  margin-top: 22px;
-  background: var(--bogemia-surface);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  padding: 18px 22px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-
-.showroom-strip p {
-  margin: 0;
-  font-size: 15px;
-  color: var(--ink-950);
-  max-width: 780px;
-}
-
-.showroom-strip span {
-  display: block;
-  font-size: 13.5px;
-  color: var(--bogemia-gray);
-  margin-top: 3px;
-}
-
-/* ==========================================================================
    INTERACTIVE 5-STEP B2B PARTNER QUIZ (#quiz)
    ========================================================================== */
 .quiz-wrapper {
   background: var(--white);
-  border: 1px solid var(--border-light);
+  border: 1.5px solid rgba(31, 39, 50, 0.16);
   border-radius: var(--radius-lg);
   padding: 32px;
   box-shadow: var(--shadow-sm);
-  max-width: 920px;
+  max-width: 940px;
   margin: 0 auto;
 }
 
 .quiz-progress-bar {
   height: 6px;
-  background: var(--bogemia-bg);
+  background: var(--b2b-navy-tint);
   border-radius: var(--radius-pill);
   overflow: hidden;
   margin-bottom: 20px;
@@ -1089,7 +1304,7 @@ section[id],
 
 .quiz-progress-fill {
   height: 100%;
-  background: var(--dark-blue);
+  background: var(--b2b-navy);
   width: 20%;
   transition: width 0.25s ease;
 }
@@ -1097,7 +1312,8 @@ section[id],
 .quiz-step-label {
   font-size: 12.5px;
   font-weight: 500;
-  color: var(--bogemia-gray);
+  color: var(--b2b-navy);
+  opacity: 0.78;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 8px;
@@ -1130,14 +1346,18 @@ section[id],
   gap: 10px;
   border: 1.5px solid var(--border-light);
   border-radius: var(--radius-sm);
-  padding: 13px 15px;
+  padding: 12px 14px;
   cursor: pointer;
   font-size: 14.5px;
   font-weight: 400;
-  line-height: 1.38;
+  line-height: 1.36;
   color: var(--ink-950);
   background: var(--bogemia-surface);
   transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.quiz-option--wide {
+  grid-column: 1 / -1;
 }
 
 .quiz-option input {
@@ -1147,13 +1367,15 @@ section[id],
 
 .quiz-option:hover,
 .quiz-option:has(input:checked) {
-  border-color: var(--ink-950);
+  border-color: var(--b2b-navy);
   background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--b2b-navy);
 }
 
 .quiz-option strong {
   display: block;
   font-weight: 500;
+  color: var(--b2b-navy);
   margin-bottom: 2px;
 }
 
@@ -1171,7 +1393,7 @@ section[id],
 }
 
 .quiz-summary-box {
-  background: var(--bogemia-surface);
+  background: var(--b2b-navy-tint);
   border: 1px solid var(--border-mid);
   border-radius: var(--radius-md);
   padding: 16px 18px;
@@ -1183,7 +1405,8 @@ section[id],
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--bogemia-gray);
+  color: var(--b2b-navy);
+  opacity: 0.78;
   margin-bottom: 6px;
 }
 
@@ -1199,6 +1422,7 @@ section[id],
 
 .quiz-summary-list li strong {
   font-weight: 500;
+  color: var(--b2b-navy);
 }
 
 .docs-pair-grid {
@@ -1229,8 +1453,8 @@ section[id],
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  background: var(--bogemia-yellow);
-  color: var(--ink-950);
+  background: var(--b2b-navy);
+  color: var(--bogemia-yellow);
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   margin-bottom: 12px;
@@ -1250,25 +1474,26 @@ section[id],
 }
 
 /* ==========================================================================
-   SERVICE, LOGISTICS & GUARANTEE BANNER (#warranty)
+   LOGISTICS, WAREHOUSES & GUARANTEE BANNER (#warranty — Noble Navy)
    ========================================================================== */
 .warranty-banner {
-  background: var(--dark-blue);
+  background: var(--b2b-navy);
   color: var(--white);
   border-radius: var(--radius-lg);
   padding: 40px 36px;
+  border-top: 3px solid var(--bogemia-yellow);
 }
 
 .warranty-banner h2 {
   color: var(--white);
   font-size: clamp(24px, 2.6vw, 34px);
   font-weight: 400;
-  max-width: 820px;
+  max-width: 840px;
 }
 
 .warranty-lead {
   color: rgba(255, 255, 255, 0.84);
-  max-width: 820px;
+  max-width: 840px;
   font-size: 16px;
   margin-bottom: 24px;
 }
@@ -1280,8 +1505,8 @@ section[id],
 }
 
 .warranty-step {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--b2b-navy-soft);
+  border: 1px solid var(--b2b-navy-border);
   border-radius: var(--radius-md);
   padding: 20px;
 }
@@ -1292,7 +1517,7 @@ section[id],
   height: 30px;
   border-radius: 50%;
   background: var(--bogemia-yellow);
-  color: var(--ink-950);
+  color: var(--b2b-navy);
   font-weight: 500;
   font-size: 13.5px;
   align-items: center;
@@ -1308,7 +1533,7 @@ section[id],
 }
 
 .warranty-step p {
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.8);
   font-size: 14px;
   margin: 0;
   line-height: 1.5;
@@ -1338,7 +1563,7 @@ section[id],
   padding: 16px 20px;
   font-size: 16px;
   font-weight: 500;
-  color: var(--ink-950);
+  color: var(--b2b-navy);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1353,13 +1578,13 @@ section[id],
   content: '+';
   font-size: 20px;
   font-weight: 400;
-  color: var(--bogemia-gray);
+  color: var(--b2b-navy);
   flex-shrink: 0;
 }
 
 .faq-item[open] {
   background: var(--white);
-  border-color: var(--border-mid);
+  border-color: var(--b2b-navy);
 }
 
 .faq-item[open] > summary::after {
@@ -1375,8 +1600,8 @@ section[id],
 
 .b2b-cta-banner {
   margin-top: 34px;
-  background: var(--bogemia-bg);
-  border: 1px solid var(--border-light);
+  background: var(--b2b-navy-tint);
+  border: 1.5px solid rgba(31, 39, 50, 0.18);
   border-radius: var(--radius-lg);
   padding: 26px 28px;
   display: flex;
@@ -1405,10 +1630,11 @@ section[id],
 }
 
 /* ==========================================================================
-   CLEAN FOOTER
+   CLEAN WHITE-LABEL FOOTER (Noble Dark Navy from bogemia.com + Yellow Line)
    ========================================================================== */
 .site-footer {
-  background: var(--dark-blue);
+  background: var(--b2b-navy);
+  border-top: 3px solid var(--bogemia-yellow);
   color: rgba(255, 255, 255, 0.78);
   padding: 48px 0 26px;
   font-size: 14.5px;
@@ -1441,7 +1667,7 @@ section[id],
 }
 
 .site-footer a {
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(255, 255, 255, 0.86);
   text-decoration: none;
 }
 
@@ -1458,15 +1684,11 @@ section[id],
   align-items: center;
   gap: 14px;
   font-size: 13.5px;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.64);
 }
 
 .footer-bottom a {
   color: var(--white);
-}
-
-.d-inline-block {
-  display: inline-block;
 }
 
 .tech-icon-card {
@@ -1488,8 +1710,8 @@ section[id],
   height: 56px;
   border-radius: 50%;
   background: var(--bogemia-yellow);
-  color: var(--ink-950);
-  border: 1.5px solid var(--dark-blue);
+  color: var(--b2b-navy);
+  border: 1.5px solid var(--b2b-navy);
   box-shadow: var(--shadow-md);
   display: flex;
   align-items: center;
@@ -1507,7 +1729,7 @@ section[id],
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(25, 29, 26, 0.65);
+  background: rgba(22, 29, 38, 0.72);
   backdrop-filter: blur(4px);
   display: none;
   align-items: center;
@@ -1529,6 +1751,7 @@ section[id],
   padding: 24px 26px;
   position: relative;
   box-shadow: var(--shadow-lg);
+  border-top: 4px solid var(--b2b-navy);
 }
 
 .modal-dialog-wide {
@@ -1543,8 +1766,8 @@ section[id],
   height: 36px;
   border-radius: 50%;
   border: 1px solid var(--border-light);
-  background: var(--bogemia-surface);
-  color: var(--ink-950);
+  background: var(--b2b-navy-tint);
+  color: var(--b2b-navy);
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
@@ -1561,9 +1784,9 @@ section[id],
 }
 
 .work-hours-pill {
-  background: var(--bogemia-surface);
+  background: var(--b2b-navy-tint);
   border: 1px solid var(--border-light);
-  color: var(--bogemia-gray);
+  color: var(--b2b-navy);
   font-size: 13px;
   padding: 8px 12px;
   border-radius: var(--radius-sm);
@@ -1578,7 +1801,7 @@ section[id],
   display: block;
   font-size: 13.5px;
   font-weight: 500;
-  color: var(--ink-950);
+  color: var(--b2b-navy);
   margin-bottom: 6px;
 }
 
@@ -1596,7 +1819,7 @@ section[id],
 
 .form-control:focus {
   outline: none;
-  border-color: var(--ink-950);
+  border-color: var(--b2b-navy);
 }
 
 .channel-selector {
@@ -1618,7 +1841,7 @@ section[id],
   border: 1.5px solid var(--border-mid);
   border-radius: var(--radius-pill);
   background: var(--white);
-  color: var(--ink-950);
+  color: var(--b2b-navy);
   font-size: 14px;
   font-weight: 500;
   line-height: 1;
@@ -1636,8 +1859,8 @@ section[id],
 }
 
 .channel-chip:hover {
-  border-color: var(--ink-950);
-  background: var(--bogemia-surface);
+  border-color: var(--b2b-navy);
+  background: var(--b2b-navy-tint);
 }
 
 .channel-chip input {
@@ -1650,10 +1873,10 @@ section[id],
 
 .form-group label.channel-chip:has(input:checked),
 .channel-chip:has(input:checked) {
-  border-color: var(--ink-950);
+  border-color: var(--b2b-navy);
   background: var(--bogemia-yellow);
-  color: var(--ink-950);
-  box-shadow: 0 2px 8px rgba(25, 29, 26, 0.08);
+  color: var(--b2b-navy);
+  box-shadow: 0 2px 8px rgba(31, 39, 50, 0.1);
 }
 
 .math-captcha {
@@ -1671,7 +1894,7 @@ section[id],
 .math-captcha .captcha-question {
   font-size: 13.5px;
   font-weight: 500;
-  color: var(--ink-950);
+  color: var(--b2b-navy);
 }
 
 .math-captcha .captcha-input {
@@ -1743,13 +1966,14 @@ section[id],
     grid-template-columns: 1fr;
     gap: 10px;
   }
-  .role-tabs-bar {
-    grid-template-columns: 1fr 1fr;
+  .factory-slide-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
+  .categories-grid,
   .role-benefits-grid,
   .problems-grid,
   .b2b-steps-grid,
-  .brands-grid,
   .warranty-steps,
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1761,7 +1985,9 @@ section[id],
     font-size: 15.5px;
     padding-bottom: 64px;
   }
-  .site-header,
+  .site-header {
+    height: 63px;
+  }
   .header-inner {
     height: 60px;
   }
@@ -1782,7 +2008,7 @@ section[id],
   }
   section[id],
   .anchor-target {
-    scroll-margin-top: 66px;
+    scroll-margin-top: 68px;
   }
   .hero-section {
     padding: 14px 0 28px;
@@ -1799,7 +2025,7 @@ section[id],
     padding: 4px 10px;
   }
   .hero-title {
-    font-size: 22px;
+    font-size: 21.5px;
     line-height: 1.15;
     margin-bottom: 8px;
   }
@@ -1852,7 +2078,7 @@ section[id],
   .gallery-dot.active::after {
     width: 20px;
     border-radius: 99px;
-    background: var(--ink-950);
+    background: var(--b2b-navy);
   }
   .gallery-swipe-hint {
     font-size: 12px;
@@ -1897,27 +2123,44 @@ section[id],
     padding: 9px 11px;
   }
   .role-tabs-bar {
-    grid-template-columns: 1fr;
     gap: 6px;
     padding: 6px;
   }
   .role-tab-btn {
+    flex: 1 1 100%;
     min-height: 40px;
     padding: 8px 12px;
+    border-radius: var(--radius-sm);
     font-size: 13.5px;
   }
   .role-panel {
     padding: 18px 14px;
   }
-  .role-foot-actions {
+  .role-foot-actions,
+  .factory-slide-actions {
     width: 100%;
   }
-  .role-foot-actions .btn {
+  .role-foot-actions .btn,
+  .factory-slide-actions .btn {
     width: 100%;
   }
+  .factory-carousel-shell {
+    padding: 16px 14px;
+  }
+  .factory-tabs {
+    width: 100%;
+  }
+  .factory-tab-btn {
+    flex: 1 1 calc(50% - 4px);
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .factory-bullet-list {
+    grid-template-columns: 1fr;
+  }
+  .categories-grid,
   .role-benefits-grid,
   .problems-grid,
-  .brands-grid,
   .b2b-steps-grid,
   .warranty-steps,
   .quiz-options,
@@ -1972,7 +2215,7 @@ section[id],
     padding: 8px 12px;
     background: rgba(255, 255, 255, 0.98);
     border-top: 1px solid var(--border-light);
-    box-shadow: 0 -4px 18px rgba(25, 29, 26, 0.08);
+    box-shadow: 0 -4px 18px rgba(31, 39, 50, 0.1);
   }
   .mobile-sticky-bar .btn {
     width: 100%;

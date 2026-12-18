@@ -1,18 +1,18 @@
 /**
- * Bogemia B2B — Centralized Analytics & Pixel Configuration
- * Ad Channels: TikTok Ads, Facebook & Instagram (Meta Business Portfolio: 2874441042788821)
- * Meta B2B Ad Account ID: 1890771594769681
- * Note: Google Ads is intentionally disabled for this test per client brief.
+ * Bogemia B2B (bogemia.in.ua) — Centralized Analytics & Pixel Configuration
+ * Step 1 of Two-Step B2B Funnel (bogemia.in.ua -> retargeting to drazice.in.ua / atmos.in.ua / ferroli.in.ua)
+ * Ad Channels: Meta Ads (Facebook & Instagram, Business Portfolio 2874441042788821, B2B Ad Account 1890771594769681) + TikTok Ads
  */
 (function (w, d) {
   'use strict';
 
   w.BOGEMIA_B2B_TRACKING = {
+    targetDomain: 'bogemia.in.ua',
     metaBusinessId: '2874441042788821',
     metaAdAccountId: '1890771594769681',
-    metaPixelId: '',   // Вставити ID створеного B2B Meta Pixel з кабінету 1890771594769681
-    tiktokPixelId: '', // Вставити ID створеного TikTok Pixel
-    gtmContainerId: '' // За потреби — ID GTM-контейнера для B2B
+    metaPixelId: '',   // Вставити ID B2B Meta Pixel для bogemia.in.ua з кабінету 1890771594769681
+    tiktokPixelId: '', // Вставити ID TikTok Pixel (за потреби для TikTok Ads)
+    gtmContainerId: '' // За потреби — ID GTM-контейнера для bogemia.in.ua
   };
 
   var cfg = w.BOGEMIA_B2B_TRACKING;

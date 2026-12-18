@@ -1,10 +1,10 @@
 <?php
 /**
- * Bogemia B2B Partners Landing — Verified Lead Handler (PHP 5.6 – 8.3 compatible)
- * Handles JSON/POST from assets/js/app.js (5-step Partner Quiz & Callback Modal).
- * 1) Validates & saves every B2B lead (with role, key_argument & UTM tags) to protected leads_log/leads.jsonl.
+ * Bogemia B2B Partners Landing (bogemia.in.ua) — Verified Lead Handler (PHP 5.6 – 8.3 compatible)
+ * Handles JSON/POST from assets/js/app.js (5-step Partner Quiz & Callback Modal, all 6 (+1) B2B types).
+ * 1) Validates & saves every B2B lead (with partner_role, key_argument & UTM tags) to protected leads_log/leads.jsonl.
  * 2) Sends instant UTF-8 email backup notification via Hosting Ukraine mail().
- * 3) Bitrix24 CRM delivery: configure EITHER dedicated B2B Make.com webhook in assets/js/app.js
+ * 3) Bitrix24 CRM delivery: configure EITHER dedicated Make.com webhook in assets/js/app.js
  *    OR $BITRIX24_WEBHOOK_URL below (never both simultaneously to prevent duplicate CRM leads).
  */
 
@@ -26,12 +26,12 @@ if ($method !== 'POST') {
 }
 
 // ==================== CONFIGURATION ====================
-$SITE_LABEL = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'bogemia-b2b';
+$SITE_LABEL = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'bogemia.in.ua';
 $RECIPIENT_EMAILS = array('xmavar@gmail.com');
-$FROM_EMAIL = 'noreply@bogemia.ua';
+$FROM_EMAIL = 'noreply@bogemia.in.ua';
 // Keep empty while Make.com webhook in assets/js/app.js creates B2B leads in Bitrix24 (prevents duplicate CRM leads).
 $BITRIX24_WEBHOOK_URL = '';
-$LEAD_SOURCE_LABEL = 'B2B Лендінг Партнери';
+$LEAD_SOURCE_LABEL = 'B2B Лендінг bogemia.in.ua';
 // =======================================================
 
 $raw = file_get_contents('php://input');
@@ -54,7 +54,7 @@ function b2b_clean($v, $maxLen) {
 
 $nameRaw            = isset($data['name']) ? $data['name'] : (isset($data['client_name']) ? $data['client_name'] : '');
 $phoneRaw           = isset($data['phone']) ? $data['phone'] : (isset($data['client_phone']) ? $data['client_phone'] : '');
-$subjectRaw         = isset($data['subject']) ? $data['subject'] : (isset($data['form_subject']) ? $data['form_subject'] : 'B2B-заявка партнера Bogemia');
+$subjectRaw         = isset($data['subject']) ? $data['subject'] : (isset($data['form_subject']) ? $data['form_subject'] : 'B2B-заявка партнера bogemia.in.ua');
 $channelRaw         = isset($data['channel']) ? $data['channel'] : 'Телефонний дзвінок';
 $partnerRoleRaw     = isset($data['partner_role']) ? $data['partner_role'] : '';
 $selectedTabRoleRaw = isset($data['selected_tab_role']) ? $data['selected_tab_role'] : '';
@@ -69,10 +69,10 @@ $name            = b2b_clean($nameRaw, 120);
 $phone           = b2b_clean($phoneRaw, 40);
 $subject         = b2b_clean($subjectRaw, 220);
 $channel         = b2b_clean($channelRaw, 60);
-$partnerRole     = b2b_clean($partnerRoleRaw, 160);
-$selectedTabRole = b2b_clean($selectedTabRoleRaw, 160);
-$equipmentFocus  = b2b_clean($equipmentFocusRaw, 200);
-$keyArgument     = b2b_clean($keyArgumentRaw, 220);
+$partnerRole     = b2b_clean($partnerRoleRaw, 180);
+$selectedTabRole = b2b_clean($selectedTabRoleRaw, 180);
+$equipmentFocus  = b2b_clean($equipmentFocusRaw, 220);
+$keyArgument     = b2b_clean($keyArgumentRaw, 240);
 $region          = b2b_clean($regionRaw, 160);
 $monthlyVolume   = b2b_clean($monthlyVolumeRaw, 140);
 $companyTg       = b2b_clean($companyTgRaw, 160);
@@ -97,7 +97,8 @@ $ip = isset($_SERVER['HTTP_X_FORWARDED_FOR'])
 $record = array(
     'timestamp'         => date('Y-m-d H:i:s T'),
     'ip'                => $ip,
-    'site_id'           => 'bogemia_b2b_partners',
+    'site_id'           => 'bogemia_in_ua_b2b',
+    'target_domain'     => 'bogemia.in.ua',
     'source_label'      => $LEAD_SOURCE_LABEL,
     'subject'           => $subject,
     'name'              => $name,
@@ -134,22 +135,22 @@ $logWritten = (@file_put_contents(
 
 // 2) Instant UTF-8 email delivery
 $lines = array(
-    'Нова B2B-заявка з лендінгу партнерів Bogemia (' . $SITE_LABEL . ')',
+    'Нова B2B-заявка з лендінгу bogemia.in.ua (' . $SITE_LABEL . ')',
     'Джерело CRM: ' . $LEAD_SOURCE_LABEL,
     'Дата/час: ' . $record['timestamp'],
     'Тема: ' . $subject,
     "Ім'я: " . $name,
     'Телефон: ' . $phone,
-    "Спосіб зв'язку: " . $channel,
+    'Канал відповіді: ' . $channel,
 );
 if ($partnerRole !== '') {
-    $lines[] = 'Роль партнера: ' . $partnerRole;
+    $lines[] = 'Тип B2B-партнера: ' . $partnerRole;
 }
 if ($selectedTabRole !== '' && $selectedTabRole !== $partnerRole) {
     $lines[] = 'Обрана вкладка на сторінці: ' . $selectedTabRole;
 }
 if ($equipmentFocus !== '') {
-    $lines[] = 'Основне обладнання: ' . $equipmentFocus;
+    $lines[] = 'Товарні групи: ' . $equipmentFocus;
 }
 if ($keyArgument !== '') {
     $lines[] = 'Ключовий аргумент (що спрацювало): ' . $keyArgument;
@@ -170,7 +171,7 @@ if ($message !== '') {
 }
 $bodyText = implode("\r\n", $lines);
 
-$encodedSubject = '=?UTF-8?B?' . base64_encode('[B2B Bogemia] ' . $subject) . '?=';
+$encodedSubject = '=?UTF-8?B?' . base64_encode('[bogemia.in.ua] ' . $subject) . '?=';
 $headers = implode("\r\n", array(
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
@@ -190,7 +191,7 @@ foreach ($RECIPIENT_EMAILS as $to) {
 // 3) Optional direct Bitrix24 CRM integration (disabled while Make.com handles Bitrix24)
 $bitrixOk = null;
 if ($BITRIX24_WEBHOOK_URL !== '' && function_exists('curl_init')) {
-    $bxTitleParts = array('[B2B Партнери]');
+    $bxTitleParts = array('[bogemia.in.ua]');
     if ($partnerRole !== '') {
         $bxTitleParts[] = $partnerRole;
     }
